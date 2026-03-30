@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦘 AussieGuide - 你的個人澳洲導遊顧問</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 澳洲主題配色 */
+        :root {
+            --aussie-blue: #012169;
+            --aussie-red: #E4002B;
+            --aussie-white: #FFFFFF;
+            --outback-brown: #8B4513;
+            --reef-blue: #1E90FF;
+            --gold-coast-yellow: #FFD700;
+            --kangaroo-gray: #808080;
+            --koala-green: #228B22;
+            --sunset-orange: #FF6B35;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        /* 導航欄 */
+        .navbar {
+            background: linear-gradient(90deg, var(--aussie-blue) 0%, var(--aussie-red) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* 英雄區域 */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gold-coast-yellow);
+            font-style: italic;
+            margin-bottom: 3rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--aussie-red), var(--sunset-orange));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+        }
+        
+        /* 功能展示 */
+        .features {
+            padding: 5rem 2rem;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--aussie-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--aussie-blue), var(--reef-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            color: var(--aussie-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .feature-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-list {
+            text-align: left;
+            margin-top: 1rem;
+        }
+        
+        .feature-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-list i {
+            color: var(--aussie-red);
+        }
+        
+        /* 澳洲地圖 */
+        .australia-map {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--aussie-blue) 0%, var(--reef-blue) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .map-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            position: relative;
+        }
+        
+        .map-image {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .map-marker {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--aussie-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+        
+        .map-marker:hover {
+            transform: scale(1.2);
+            background: var(--gold-coast-yellow);
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(228, 0, 43, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(228, 0, 43, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(228, 0, 43, 0); }
+        }
+        
+        .map-marker.sydney { top: 65%; left: 80%; }
+        .map-marker.melbourne { top: 75%; left: 75%; }
+        .map-marker.brisbane { top: 55%; left: 85%; }
+        .map-marker.perth { top: 60%; left: 20%; }
+        .map-marker.uluru { top: 45%; left: 50%; }
+        .map-marker.reef { top: 30%; left: 90%; }
+        
+        .marker-tooltip {
+            position: absolute;
+            background: white;
+            color: var(--aussie-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        .map-marker:hover .marker-tooltip {
+            opacity: 1;
+        }
+        
+        /* 行程規劃器預覽 */
+        .planner-preview {
+            padding: 5rem 2rem;
+            background: white;
+        }
+        
+        .planner-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .planner-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .planner-step {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+        
+        .planner-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--aussie-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+        
+        /* AussieGuide AI 介紹 */
+        .ai-guide {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--outback-brown) 0%, #5D4037 100%);
+            color: white;
+        }
+        
+        .ai-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .ai-avatar {
+            text-align: center;
+        }
+        
+        .ai-avatar img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 10px solid var(--gold-coast-yellow);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .ai-speech {
+            background: white;
+            color: #333;
+            padding: 2rem;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .ai-speech:before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 10px solid transparent;
+            border-right-color: white;
+        }
+        
+        .ai-speech h3 {
+            color: var(--aussie-blue);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        /* 頁尾 */
+        .footer {
+            background: var(--aussie-blue);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold-coast-yellow);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--aussie-red);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .ai-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .ai-speech:before {
+                left: 50%;
+                top: -20px;
+                transform: translateX(-50%);
+                border: 10px solid transparent;
+                border-bottom-color: white;
+            }
+        }
+        
+        /* 動畫效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🦘</span>
+            <span>AussieGuide</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home"><i class="fas fa-home"></i> 首頁</a>
+            <a href="#features"><i class="fas fa-star"></i> 功能</a>
+            <a href="#planner"><i class="fas fa-map-marked-alt"></i> 行程規劃</a>
+            <a href="#guide"><i class="fas fa-robot"></i> AI 導遊</a>
+            <a href="#contact"><i class="fas fa-envelope"></i> 聯絡</a>
+        </div>
+    </nav>
+
+    <!-- 英雄區域 -->
+    <section class="hero" id="home">
+        <div class="hero-content animate">
+            <h1>G'day Mate! 🇦🇺</h1>
+            <p class="hero-subtitle">歡迎來到澳洲！你的個人導遊顧問在此服務</p>
+            <h2>探索澳洲之美，體驗獨特文化</h2>
+            <p>從雪梨歌劇院到大堡礁，從烏魯魯到黃金海岸<br>讓 AussieGuide 帶你深度遊覽澳洲</p>
+            <div class="cta-buttons">
+                <a href="#planner" class="btn btn-primary">
+                    <i class="fas fa-plane"></i> 開始規劃旅程
+                </a>
+                <a href="#guide" class="btn btn-secondary">
+                    <i class="fas fa-comments"></i> 與 AI 導遊對話
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能展示 -->
+    <section class="features" id="features">
+        <div class="section-title">
+            <h2>🎯 AussieGuide 核心功能</h2>
+            <p>專為台灣旅客設計的澳洲旅遊解決方案</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card animate">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <h3>智能行程規劃</h3>
+                <p>根據你的偏好、天數、預算，自動生成完美行程</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> 多城市路線優化</li>
+                    <li><i class="fas fa-check"></i> 實時天氣調整</li>
+                    <li><i class="fas fa-check"></i> 預算智能分配</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card animate">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI 導遊顧問</h3>
+                <p>24小時在線的澳洲在地導遊，回答所有問題</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> 中文 + 英文雙語服務</li>
+                    <li><i class="fas fa-check"></i> 澳洲俚語教學</li>
+                    <li><i class="fas fa-check"></i> 緊急協助指引</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card animate">
+                <div class="feature-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>美食探索地圖</h3>
+                <p>發現澳洲最地道的美食，從高級餐廳到市集小吃</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> 澳式燒烤推薦</li>
+                    <li><i class="fas fa-check"></i> 葡萄酒莊巡禮</li>
+                    <li><i class="fas fa-check"></i> 咖啡文化體驗</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card animate">
+                <div class="feature-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3>實用旅行工具</h3>
+                <p>一站式解決所有旅行需求，讓旅程更輕鬆</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> 簽證申請助手</li>
+                    <li><i class="fas fa-check"></i> 匯率計算器</li>
+                    <li><i class="fas fa-check"></i> 緊急聯絡清單</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 澳洲地圖 -->
+    <section class="australia-map">
+        <div class="section-title">
+            <h2>🗺️ 探索澳洲熱門目的地</h2>
+            <p>點擊地圖標記，了解更多景點資訊</p>
+        </div>
+        <div class="map-container">
+            <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                 alt="澳洲地圖" class="map-image">
+            
+            <div class="map-marker sydney">
+                <i class="fas fa-map-pin"></i>
+                <div class="marker-tooltip">雪梨 Sydney</div>
+            </div>
+            
+            <div class="map-marker melbourne">
+                <i class="fas fa-map-pin"></i>
+                <div class="marker-tooltip">墨爾本 Melbourne</div>
+            </div>
+            
+            <div class="map-marker brisbane">
+                <i class="fas fa-map-pin"></i>
+                <div class="marker-tooltip">布里斯本 Brisbane</div>
+            </div>
+            
+            <div class="map-marker perth">
+                <i class="fas fa-map-pin"></i>
+                <div class="marker-tooltip">珀斯 Perth</div>
+            </div>
+            
+            <div class="map-marker uluru">
+                <i class="fas fa-map-pin"></i>
+                <div class="marker-tooltip">烏魯魯 Uluru</div>
+            </div>
+            
+            <div class="map-marker reef">
+                <i class="fas fa-map-pin"></i>
+                <div class="marker-tooltip">大堡礁 Great Barrier Reef</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行程規劃器預覽 -->
+    <section class="planner-preview" id="planner">
+        <div class="section-title">
+            <h2>📅 三步驟規劃完美旅程</h2>
+            <p>簡單、快速、個人化的行程規劃體驗</p>
+        </div>
+        <div class="planner-container">
+            <div class="planner-steps">
+                <div class="planner-step">
+                    <div class="step-number">1</div>
+                    <h3>選擇目的地</h3>
+                    <p>雪梨、墨爾本、黃金海岸、大堡礁...</p>
+                </div>
+                
+                <div class="planner-step">
+                    <div class="step-number">2</div>
+                    <h3>設定偏好</h3>
+                    <p>天數、預算、旅遊類型、活動興趣</p>
+                </div>
+                
+                <div class="planner-step">
+                    <div class="step-number">3</div>
+                    <h3>生成行程</h3>
+                    <p>AI 智能推薦完整行程與預算分配</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#planner" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.2rem;">
+                    <i class="fas fa-magic"></i> 立即試用行程規劃器
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AussieGuide AI 介紹 -->
+    <section class="ai-guide" id="guide">
+        <div class="section-title">
+            <h2>🤖 認識你的 AI 導遊顧問</h2>
+            <p>熱情、專業、幽默的澳洲在地導遊</p>
+        </div>
+        <div class="ai-container">
+            <div class="ai-avatar">
+                <img src="https://images.unsplash.com/photo-1551963831-b3b1ca40c98e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                     alt="AussieGuide AI 頭像">
+            </div>
+            <div class="ai-speech">
+                <h3>G'day! 我是 AussieGuide AI</h3>
+                <p>我是一位熱愛分享澳洲故事的虛擬導遊，專為台灣旅客提供最地道的澳洲旅遊建議。</p>
+                <p><strong>我的專長：</strong></p>
+                <ul class="feature-list" style="margin-top: 1rem;">
+                    <li><i class="fas fa-check"></i> 澳洲深度旅遊規劃</li>
+                    <li><i class="fas fa-check"></i> 在地文化與歷史解說</li>
+                    <li><i class="fas fa-check"></i> 美食與餐廳推薦</li>
+                    <li><i class="fas fa-check"></i> 緊急情況協助指引</li>
+                </ul>
+                <p style="margin-top: 1.5rem; font-style: italic;">"No worries, mate! 有任何問題隨時問我！"</p>
+                <div style="margin-top: 2rem;">
+                    <a href="#chat" class="btn btn-primary">
+                        <i class="fas fa-comment-dots"></i> 開始與我對話
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🦘 AussieGuide</h3>
+                <p>你的個人澳洲導遊顧問，讓澳洲之旅更輕鬆、更精彩。</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>快速連結</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">首頁</a></li>
+                    <li><a href="#features">功能介紹</a></li>
+                    <li><a href="#planner">行程規劃</a></li>
+                    <li><a href="#guide">AI 導遊</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>實用工具</h3>
+                <ul class="footer-links">
+                    <li><a href="#visa">簽證助手</a></li>
+                    <li><a href="#weather">天氣預報</a></li>
+                    <li><a href="#currency">匯率計算</a></li>
+                    <li><a href="#emergency">緊急聯絡</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>聯絡我們</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> hello@aussieguide.com</li>
+                    <li><i class="fas fa-phone"></i> +61 2 1234 5678</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Sydney, Australia</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2026 AussieGuide - 澳洲旅遊導覽平台 | 專為台灣旅客設計</p>
+            <p>本網站為示範版本，實際功能開發中</p>
+        </div>
+    </footer>
+
+    <script>
+        // 滾動動畫
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateElements = document.querySelectorAll('.animate');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animateElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+            
+            // 地圖標記點擊事件
+            document.querySelectorAll('.map-marker').forEach(marker => {
+                marker.addEventListener('click', function() {
+                    const location = this.querySelector('.marker-tooltip').textContent;
+                    alert(`你選擇了：${location}\n\n即將為你規劃 ${location} 的行程！`);
+                });
+            });
+            
+            // 導航平滑滾動
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+        
+        // 模擬 AI 對話
+        function startChat() {
+            const questions = [
+                "你想去澳洲哪裡玩？",
+                "計劃旅行幾天？",
+                "預算大概多少？",
+                "喜歡自然景觀還是城市探索？"
+            ];
+            
+            let currentQuestion = 0;
+            const chatWindow = window.open('', 'AI Chat', 'width=400,height=600');
+            
+            if (chatWindow) {
+                chatWindow.document.write(`
+                    <html>
+                    <head>
+                        <title>AussieGuide AI 對話</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; padding: 20px; }
+                            .ai-message { background: #f0f8ff; padding: 10px; border-radius: 10px; margin: 10px 0; }
+                            .user-message { background: #e6f7ff; padding: 10px; border-radius: 10px; margin: 10px 0; text-align: right; }
+                            input { width: 100%; padding: 10px; margin: 10px 0; }
+                            button { background: #012169; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+                        </style>
+                    </head>
+                    <body>
+                        <h2>🤖 AussieGuide AI 對話</h2>
+                        <div id="chat"></div>
+                        <input type="text" id="userInput" placeholder="輸入你的回答...">
+                        <button onclick="sendMessage()">傳送</button>
+                        <script>
+                            let currentQ = 0;
+                            const questions = ${JSON.stringify(questions)};
+                            
+                            function addMessage(sender, message) {
+                                const chat = document.getElementById('chat');
+                                const div = document.createElement('div');
+                                div.className = sender === 'ai' ? 'ai-message' : 'user-message';
+                                div.innerHTML = \`<strong>\${sender === 'ai' ? 'AussieGuide AI:' : '你:'}</strong> \${message}\`;
+                                chat.appendChild(div);
+                                chat.scrollTop = chat.scrollHeight;
+                            }
+                            
+                            function askQuestion() {
+                                if (currentQ < questions.length) {
+                                    addMessage('ai', questions[currentQ]);
+                                    currentQ++;
+                                } else {
+                                    addMessage('ai', '感謝你的回答！我正在為你規劃專屬行程...');
+                                    setTimeout(() => {
+                                        addMessage('ai', '行程規劃完成！請查看你的個人化澳洲之旅建議。');
+                                    }, 2000);
+                                }
+                            }
+                            
+                            function sendMessage() {
+                                const input = document.getElementById('userInput');
+                                if (input.value.trim()) {
+                                    addMessage('user', input.value);
+                                    input.value = '';
+                                    setTimeout(askQuestion, 1000);
+                                }
+                            }
+                            
+                            // 開始對話
+                            askQuestion();
+                        <\/script>
+                    </body>
+                    </html>
+                `);
+            }
+        }
+        
+        // 為聊天按鈕添加事件
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatButtons = document.querySelectorAll('a[href="#chat"], .btn-primary');
+            chatButtons.forEach(btn => {
+                if (btn.textContent.includes('對話')) {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        startChat();
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📅 澳洲行程規劃器 - AussieGuide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --aussie-blue: #012169;
+            --aussie-red: #E4002B;
+            --aussie-white: #FFFFFF;
+            --outback-brown: #8B4513;
+            --reef-blue: #1E90FF;
+            --gold-coast-yellow: #FFD700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .planner-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--aussie-blue), var(--reef-blue));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .step-title {
+            text-align: center;
+            color: var(--aussie-blue);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .step-description {
+            color: #666;
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .options-grid {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .option-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .option-item:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+        }
+        
+        .option-item.selected {
+            border-color: var(--aussie-red);
+            background: #ffeaea;
+        }
+        
+        .option-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--aussie-blue);
+        }
+        
+        .option-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--aussie-blue);
+        }
+        
+        .option-desc {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .planner-result {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            margin-top: 50px;
+            display: none;
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .result-header h2 {
+            color: var(--aussie-blue);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .itinerary-details {
+            display: grid;
+            gap: 30px;
+        }
+        
+        .detail-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .detail-title {
+            color: var(--aussie-blue);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .detail-content {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--aussie-red), var(--aussie-blue));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+            transform: translateY(-3px);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .nav-btn {
+            background: white;
+            color: var(--aussie-blue);
+            border: 2px solid var(--aussie-blue);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: var(--aussie-blue);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .planner-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* 動畫效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header animate">
+            <h1>📅 澳洲智能行程規劃器</h1>
+            <p>只需三步驟，為你量身打造完美澳洲之旅</p>
+        </div>
+        
+        <div class="planner-steps">
+            <!-- 步驟 1: 選擇目的地 -->
+            <div class="step-card animate" id="step1">
+                <div class="step-number">1</div>
+                <h2 class="step-title">選擇目的地</h2>
+                <p class="step-description">選擇你最想探索的澳洲城市與景點</p>
+                
+                <div class="options-grid">
+                    <div class="option-item" data-value="sydney" onclick="selectOption(this, 'destination')">
+                        <div class="option-icon">🏙️</div>
+                        <div class="option-title">雪梨經典之旅</div>
+                        <div class="option-desc">歌劇院、港灣大橋、邦迪海灘</div>
+                    </div>
+                    
+                    <div class="option-item" data-value="melbourne" onclick="selectOption(this, 'destination')">
+                        <div class="option-icon">🎨</div>
+                        <div class="option-title">墨爾本文藝之旅</div>
+                        <div class="option-desc">塗鴉巷、咖啡文化、藝術中心</div>
+                    </div>
+                    
+                    <div class="option-item" data-value="gold-coast" onclick="selectOption(this, 'destination')">
+                        <div class="option-icon">🏄</div>
+                        <div class="option-title">黃金海岸陽光之旅</div>
+                        <div class="option-desc">衝浪者天堂、主題樂園、沙灘</div>
+                    </div>
+                    
+                    <div class="option-item" data-value="great-barrier-reef" onclick="selectOption(this, 'destination')">
+                        <div class="option-icon">🐠</div>
+                        <div class="option-title">大堡礁海洋之旅</div>
+                        <div class="option-desc">潛水、浮潛、熱帶島嶼</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 步驟 2: 設定偏好 -->
+            <div class="step-card animate" id="step2">
+                <div class="step-number">2</div>
+                <h2 class="step-title">設定偏好</h2>
+                <p class="step-description">告訴我們你的旅遊風格與預算</p>
+                
+                <div class="options-grid">
+                    <div class="option-item" data-value="relax" onclick="selectOption(this, 'preference')">
+                        <div class="option-icon">🌴</div>
+                        <div class="option-title">放鬆度假</div>
+                        <div class="option-desc">悠閒步調、海灘、SPA</div>
+                    </div>
+                    
+                    <div class="option-item" data-value="adventure" onclick="selectOption(this, 'preference')">
+                        <div class="option-icon">🧗</div>
+                        <div class="option-title">冒險探索</div>
+                        <div class="option-desc">戶外活動、自然景觀</div>
+                    </div>
+                    
+                    <div class="option-item" data-value="culture" onclick="selectOption(this, 'preference')">
+                        <div class="option-icon">🏛️</div>
+                        <div class="option-title">文化體驗</div>
+                        <div class="option-desc">博物館、歷史遺跡、藝術</div>
+                    </div>
+                    
+                    <div class="option-item" data-value="food" onclick="selectOption(this, 'preference')">
+                        <div class="option-icon">🍽️</div>
+                        <div class="option-title">美食之旅</div>
+                        <div class="option-desc">餐廳、市集、葡萄酒莊</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 步驟 3: 選擇天數 -->
+            <div class="step-card animate" id="step3">
+                <div class="step-number">3</div>
+                <h2 class="step-title">選擇天數</h2>
+                <p class="step-description">選擇你的旅行天數與預算範圍</p>
+                
+                <div class="options-grid">
+                    <div class="option-item" data-value="3-5" onclick="selectOption(this, 'duration')">
+                        <div class="option-icon">⏱️</div>
+                        <div class="option-title">3-5天短途遊</div>
+                        <div class="option-desc">精華景點，適合初次到訪</div>
+                    </div>
+                    
+                    <div class="option-item" data="value="7" onclick="selectOption(this, 'duration')">
+                        <div class="option-icon">📅</div>
+                        <div class="option-title">7天經典之旅</div>
+                        <div class="option-desc">深度探索，最佳選擇</div>
+                    </div>
+                    
+                    <div class="option-item" data-value="10-14" onclick="selectOption(this, 'duration')">
+                        <div class="option-icon">🌏</div>
+                        <div class="option-title">10-14天環澳遊</div>
+                        <div class="option-desc">多城市體驗，完整澳洲之旅</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="prevStep()" disabled>
+                <i class="fas fa-arrow-left"></i> 上一步
+            </button>
+            
+            <button class="nav-btn" id="nextBtn" onclick="nextStep()">
+                下一步 <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        
+        <div class="planner-result" id="result">
+            <div class="result-header">
+                <h2>🎉 你的專屬澳洲行程已生成！</h2>
+                <p>以下是為你量身打造的完美澳洲之旅</p>
+            </div>
+            
+            <div class="itinerary-details">
+                <div class="detail-card">
+                    <div class="detail-title">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>行程概要</span>
+                    </div>
+                    <div class="detail-content" id="itinerary-summary">
+                        <!-- 動態生成內容 -->
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <div class="detail-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>每日行程</span>
+                    </div>
+                    <div class="detail-content" id="daily-itinerary">
+                        <!-- 動態生成內容 -->
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <div class="detail-title">
+                        <i class="fas fa-utensils"></i>
+                        <span>美食推薦</span>
+                    </div>
+                    <div class="detail-content" id="food-recommendations">
+                        <!-- 動態生成內容 -->
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <div class="detail-title">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>預算分配</span>
+                    </div>
+                    <div class="detail-content" id="budget-breakdown">
+                        <!-- 動態生成內容 -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="downloadItinerary()">
+                    <i class="fas fa-download"></i> 下載行程 PDF
+                </button>
+                
+                <button class="btn btn-secondary" onclick="shareItinerary()">
+                    <i class="fas fa-share-alt"></i> 分享行程
+                </button>
+                
+                <button class="btn btn-primary" onclick="startOver()">
+                    <i class="fas fa-redo"></i> 重新規劃
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 行程規劃數據
+        const itineraryData = {
+            destinations: {
+                sydney: {
+                    name: "雪梨經典之旅",
+                    description: "探索澳洲最著名的城市，從歌劇院到邦迪海灘",
+                    highlights: ["雪梨歌劇院", "港灣大橋", "邦迪海灘", "岩石區"],
+                    days: {
+                        "3-5": {
+                            title: "雪梨精華3日遊",
+                            schedule: [
+                                "Day 1: 歌劇院導覽 + 港灣遊船",
+                                "Day 2: 邦迪海灘 + 市區購物",
+                                "Day 3: 藍山一日遊"
+                            ],
+                            budget: "約 1,500-2,500 澳元"
+                        },
+                        "7": {
+                            title: "雪梨深度7日遊",
+                            schedule: [
+                                "Day 1-2: 市區經典景點",
+                                "Day 3: 獵人谷葡萄酒莊",
+                                "Day 4: 史蒂芬港海豚之旅",
+                                "Day 5: 藍山國家公園",
+                                "Day 6: 曼利海灘 + 北岸",
+                                "Day 7: 購物與美食"
+                            ],
+                            budget: "約 3,000-4,500 澳元"
+                        }
+                    }
+                },
+                melbourne: {
+                    name: "墨爾本文藝之旅",
+                    description: "體驗澳洲的文化之都，從咖啡館到藝術畫廊",
+                    highlights: ["聯邦廣場", "塗鴉巷", "皇家展覽館", "聖基爾達海灘"],
+                    days: {
+                        "3-5": {
+                            title: "墨爾本城市3日遊",
+                            schedule: [
+                                "Day 1: 市區文化景點",
+                                "Day 2: 大洋路一日遊",
+                                "Day 3: 菲利普島企鵝歸巢"
+                            ],
+                            budget: "約 1,200-2,000 澳元"
+                        }
+                    }
+                }
+            },
+            
+            preferences: {
+                relax: {
+                    name: "放鬆度假",
+                    activities: ["海灘日光浴", "SPA按摩", "悠閒咖啡館", "購物中心"],
+                    pace: "悠閒"
+                },
+                adventure: {
+                    name: "冒險探索",
+                    activities: ["叢林徒步", "水上活動", "野生動物觀察", "極限運動"],
+                    pace: "緊湊"
+                },
+                culture: {
+                    name: "文化體驗",
+                    activities: ["博物館參觀", "藝術畫廊", "歷史遺跡", "當地節慶"],
+                    pace: "中等"
+                },
+                food: {
+                    name: "美食之旅",
+                    activities: ["餐廳探店", "市集美食", "葡萄酒莊", "烹飪課程"],
+                    pace: "中等"
+                }
+            },
+            
+            durations: {
+                "3-5": {
+                    name: "短途遊",
+                    description: "適合初次到訪或時間有限的旅客",
+                    intensity: "中等"
+                },
+                "7": {
+                    name: "經典之旅",
+                    description: "最佳平衡，深度探索主要景點",
+                    intensity: "中等偏高"
+                },
+                "10-14": {
+                    name: "環澳遊",
+                    description: "完整體驗，多城市探索",
+                    intensity: "高"
+                }
+            }
+        };
+        
+        // 當前選擇
+        let currentStep = 1;
+        const userSelections = {
+            destination: null,
+            preference: null,
+            duration: null
+        };
+        
+        // 選擇選項
+        function selectOption(element, type) {
+            const value = element.getAttribute('data-value');
+            
+            // 移除同類型的其他選擇
+            const parent = element.parentElement;
+            const siblings = parent.querySelectorAll('.option-item');
+            siblings.forEach(sib => {
+                if (sib !== element) {
+                    sib.classList.remove('selected');
+                }
+            });
+            
+            // 標記選擇
+            element.classList.add('selected');
+            userSelections[type] = value;
+            
+            // 啟用下一步按鈕
+            const nextBtn = document.getElementById('nextBtn');
+            if (userSelections.destination && userSelections.preference && userSelections.duration) {
+                nextBtn.innerHTML = '生成行程 <i class="fas fa-magic"></i>';
+                nextBtn.onclick = generateItinerary;
+            }
+        }
+        
+        // 步驟導航
+        function nextStep() {
+            if (currentStep < 3) {
+                currentStep++;
+                updateStepVisibility();
+            }
+        }
+        
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepVisibility();
+            }
+        }
+        
+        function updateStepVisibility() {
+            // 顯示當前步驟，隱藏其他步驟
+            for (let i = 1; i <= 3; i++) {
+                const step = document.getElementById(`step${i}`);
+                if (i === currentStep) {
+                    step.style.display = 'block';
+                } else {
+                    step.style.display = 'none';
+                }
+            }
+            
+            // 更新按鈕狀態
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentStep === 1;
+            
+            if (currentStep === 3) {
+                nextBtn.innerHTML = '生成行程 <i class="fas fa-magic"></i>';
+                nextBtn.onclick = generateItinerary;
+            } else {
+                nextBtn.innerHTML = '下一步 <i class="fas fa-arrow-right"></i>';
+                nextBtn.onclick = nextStep;
+            }
+        }
+        
+        // 生成行程
+        function generateItinerary() {
+            const dest = userSelections.destination;
+            const pref = userSelections.preference;
+            const dur = userSelections.duration;
+            
+            if (!dest || !pref || !dur) {
+                alert('請完成所有選擇！');
+                return;
+            }
+            
+            const destData = itineraryData.destinations[dest];
+            const prefData = itineraryData.preferences[pref];
+            const durData = itineraryData.durations[dur];
+            
+            if (!destData.days[dur]) {
+                alert('此天數組合暫無行程，請選擇其他天數！');
+                return;
+            }
+            
+            const dayData = destData.days[dur];
+            
+            // 更新行程摘要
+            document.getElementById('itinerary-summary').innerHTML = `
+                <p><strong>目的地：</strong>${destData.name}</p>
+                <p><strong>旅遊風格：</strong>${prefData.name}</p>
+                <p><strong>天數：</strong>${durData.name} (${dur}天)</p>
+                <p><strong>預算：</strong>${dayData.budget}</p>
+                <p><strong>行程特色：</strong>${destData.description}</p>
+            `;
+            
+            // 更新每日行程
+            document.getElementById('daily-itinerary').innerHTML = `
+                <h4>${dayData.title}</h4>
+                <ul>
+                    ${dayData.schedule.map(day => `<li>${day}</li>`).join('')}
+                </ul>
+                <p><strong>推薦活動：</strong>${prefData.activities.join('、')}</p>
+            `;
+            
+            // 更新美食推薦
+            document.getElementById('food-recommendations').innerHTML = `
+                <p>根據你的旅遊風格，推薦以下美食體驗：</p>
+                <ul>
+                    <li><strong>當地特色：</strong>澳式燒烤、肉派、海鮮</li>
+                    <li><strong>咖啡文化：</strong>Flat White、Long Black</li>
+                    <li><strong>甜點：</strong>Pavlova、Lamingtons</li>
+                    <li><strong>飲品：</strong>澳洲葡萄酒、啤酒</li>
+                </ul>
+            `;
+            
+            // 更新預算分配
+            document.getElementById('budget-breakdown').innerHTML = `
+                <p><strong>預算分配建議：</strong></p>
+                <ul>
+                    <li>住宿：40%</li>
+                    <li>餐飲：25%</li>
+                    <li>交通：15%</li>
+                    <li>活動：15%</li>
+                    <li>購物：5%</li>
+                </ul>
+                <p><strong>總預算：</strong>${dayData.budget}</p>
+            `;
+            
+            // 顯示結果區域
+            document.getElementById('result').style.display = 'block';
+            
+            // 滾動到結果區域
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 下載行程
+        function downloadItinerary() {
+            alert('PDF 下載功能開發中，敬請期待！');
+            // 實際實現時，可以使用 jsPDF 或其他 PDF 生成庫
+        }
+        
+        // 分享行程
+        function shareItinerary() {
+            const text = `我的澳洲行程規劃：\n目的地：${userSelections.destination}\n風格：${userSelections.preference}\n天數：${userSelections.duration}\n\n由 AussieGuide 規劃`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: '我的澳洲行程',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text);
+                alert('行程已複製到剪貼簿！');
+            }
+        }
+        
+        // 重新開始
+        function startOver() {
+            currentStep = 1;
+            userSelections.destination = null;
+            userSelections.preference = null;
+            userSelections.duration = null;
+            
+            // 清除選擇
+            document.querySelectorAll('.option-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // 隱藏結果
+            document.getElementById('result').style.display = 'none';
+            
+            // 重置按鈕
+            updateStepVisibility();
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStepVisibility();
+        });
+    </script>
+</body>
+</html>
